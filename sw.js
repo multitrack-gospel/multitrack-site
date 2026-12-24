@@ -1,7 +1,7 @@
 // Rede primeiro: o app instalado sempre mostra a versão nova; a cópia guardada só é usada sem internet.
 // Só guarda os arquivos do próprio site (nada de login, lista de artistas ou downloads, que são de outros endereços).
-const CACHE = "multitracks-v1";
-const BASE = ["./", "assets/style.css?v=5", "assets/install.js?v=5", "assets/common.js?v=5", "assets/app.js?v=5", "assets/logo.jpg"];
+const CACHE = "multitracks-v2";
+const BASE = ["./", "assets/style.css?v=5", "assets/install.js?v=5", "assets/common.js?v=5", "assets/app.js?v=5", "assets/logo.jpg?v=2"];
 
 self.addEventListener("install", e => {
   self.skipWaiting();
