@@ -15,8 +15,14 @@ let currentFiles = [];  // arquivos do artista aberto
 if (window.emailjs) emailjs.init(EMAILJS_PUBLIC_KEY);
 
 // ---------- telas ----------
-const SCREENS = ["home", "loading", "unauthorized", "error", "library", "artist"];
+const CIFRAS = "https://cifras.excelenciadigital.shop/";
+const SCREENS = ["home", "loading", "unauthorized", "error", "library", "artist", "cifras"];
+const inCifras = () => /^#cifras(=|$)/.test(location.hash);
 function show(name) {
+  if (inCifras()) name = "cifras"; // a área de cifras tem login próprio e não depende do login daqui
+  document.body.classList.toggle("on-cifras", name === "cifras");
+  $("nav-cifras").classList.toggle("active", name === "cifras");
+  $("nav-multi").classList.toggle("active", name !== "cifras");
   SCREENS.forEach(s => { $("screen-" + s).hidden = s !== name; });
 }
 
@@ -253,8 +259,19 @@ function renderLibrary() {
 }
 
 // ---------- tela do artista (#artista=ID, o botão Voltar do navegador funciona) ----------
+function openCifras() {
+  const m = /^#cifras=(.+)$/.exec(location.hash);
+  const url = CIFRAS + (m ? "#/" + m[1] : "");
+  const frame = $("cifras-frame");
+  if (frame.getAttribute("src") !== url) frame.src = url;
+  $("cifras-full").href = url;
+  show("cifras");
+}
+
 function route() {
-  if (!user || !artists.length) return;
+  if (inCifras()) { openCifras(); return; }
+  if (!user) { show("home"); return; }
+  if (!artists.length) { show("library"); return; }
   const m = /^#artista=(.+)$/.exec(location.hash);
   const artist = m && artists.find(a => String(a.folderId) === decodeURIComponent(m[1]));
   if (artist) openArtist(artist);
@@ -268,6 +285,7 @@ async function openArtist(artist) {
   window.scrollTo(0, 0);
   $("artist-head").innerHTML = picture(artist) + "<div><h1>" + esc(artist.name) + "</h1><p>" + esc(artist.trackCount) + (artist.trackCount === 1 ? " multitrack" : " multitracks") + "</p></div>";
   $("artist-search").value = "";
+  $("artist-cifras").href = "#cifras=buscar/" + encodeURIComponent(artist.name);
   $("artist-files").innerHTML = '<p class="status">Carregando...</p>';
   currentFiles = [];
   try {
@@ -368,4 +386,5 @@ document.addEventListener("error", e => {
 try { if (sessionStorage.getItem("promo_closed")) $("promo").hidden = true; } catch (e) {}
 // Se a biblioteca do Google carregou antes deste script, o onload não achou initGoogleAuth
 if (window.google && google.accounts && google.accounts.id) initGoogleAuth();
+if (inCifras()) openCifras();
 restoreSession();
