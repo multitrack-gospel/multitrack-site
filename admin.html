@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Admin | Multitrack Gospel</title>
+  <meta name="description" content="Biblioteca de multitracks gospel por artista, para ministérios de louvor.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css?v=2">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./"><img src="assets/logo.jpg" alt="">MULTITRACK GOSPEL DE EXCELÊNCIA</a>
+    <div class="top-actions"><a class="btn small quiet" href="./">← VOLTAR AO SITE</a></div>
+  </header>
+  <main>
+    <p class="status" id="admin-status">Conferindo acesso...</p>
+    <div id="panel" hidden>
+      <h1>Painel Admin</h1>
+      <div class="tabs" style="justify-content:flex-start;margin:14px 0 18px">
+        <button type="button" class="tab active" data-tab="users">USUÁRIOS</button>
+        <button type="button" class="tab" data-tab="downloads">DOWNLOADS</button>
+        <button type="button" class="tab" data-tab="pending">PENDENTES<span class="count" id="badge" hidden></span></button>
+      </div>
+      <form class="admin-bar" id="add-form">
+        <input class="input" id="add-email" type="email" placeholder="Liberar acesso: email@exemplo.com" required>
+        <button class="btn small" type="submit">ADICIONAR</button>
+      </form>
+      <div class="admin-bar"><input class="input" id="filter" type="search" placeholder="Filtrar..."></div>
+      <div id="content"></div>
+    </div>
+  </main>
+  <script src="assets/common.js?v=2"></script>
+  <script src="assets/admin.js?v=2"></script>
+</body>
+</html>
