@@ -92,7 +92,20 @@ function enter(email, name, isAdmin) {
   $("logout-btn").hidden = false;
   show("library");
   loadArtists();
+  enviarSessaoCifras();
 }
+
+// Login único: a área de cifras (no quadro) pede a sessão daqui. Só vai para o endereço das cifras.
+function enviarSessaoCifras() {
+  const frame = $("cifras-frame");
+  if (sessionToken && frame.getAttribute("src") && frame.contentWindow) {
+    frame.contentWindow.postMessage({ tipo: "multitrack:sessao", token: sessionToken }, new URL(CIFRAS).origin);
+  }
+}
+window.addEventListener("message", e => {
+  if (e.origin === new URL(CIFRAS).origin && e.source === $("cifras-frame").contentWindow
+      && e.data && e.data.tipo === "cifras:pedir-sessao") enviarSessaoCifras();
+});
 
 function logout() {
   clearSession();
