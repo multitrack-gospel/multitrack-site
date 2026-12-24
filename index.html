@@ -6,9 +6,13 @@
   <title>Multitrack Gospel de Excelência</title>
   <meta name="description" content="Biblioteca de multitracks gospel por artista, para ministérios de louvor.">
   <link rel="icon" href="assets/logo.jpg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="apple-touch-icon" href="assets/icone-apple.png">
+  <meta name="apple-mobile-web-app-title" content="Multitracks">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=4">
+  <link rel="stylesheet" href="assets/style.css?v=5">
 </head>
 <body>
 
@@ -25,6 +29,7 @@
       <a href="#cifras" id="nav-cifras">Cifras</a>
     </nav>
     <div class="top-actions">
+      <button type="button" class="btn small" id="install-btn" hidden>📲 INSTALAR APP</button>
       <span class="user" id="user-email" hidden></span>
       <a class="btn small quiet" id="admin-link" href="admin.html" hidden>ADMIN</a>
       <button type="button" class="btn small quiet" id="logout-btn" hidden>SAIR</button>
@@ -132,6 +137,19 @@
     </svg>
   </a>
 
+  <div class="overlay" id="install-help" hidden>
+    <div class="modal">
+      <button type="button" class="close" data-action="close" aria-label="Fechar">×</button>
+      <h2>Instalar no iPhone ou iPad</h2>
+      <ol>
+        <li>Toque no botão Compartilhar do navegador (quadrado com uma seta para cima).</li>
+        <li>Escolha "Adicionar à Tela de Início".</li>
+        <li>Toque em "Adicionar".</li>
+      </ol>
+      <button type="button" class="btn" data-action="close">ENTENDI</button>
+    </div>
+  </div>
+
   <footer>
     <a href="/privacy.html">Política de Privacidade</a>
     <a href="/terms.html">Termos de Serviço</a>
@@ -139,8 +157,9 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-  <script src="assets/common.js?v=4"></script>
-  <script src="assets/app.js?v=4"></script>
+  <script src="assets/install.js?v=5"></script>
+  <script src="assets/common.js?v=5"></script>
+  <script src="assets/app.js?v=5"></script>
   <script src="https://accounts.google.com/gsi/client" async onload="initGoogleAuth()"></script>
 </body>
 </html>
